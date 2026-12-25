@@ -1,0 +1,41 @@
+name: Release
+
+# Publishes a fix for version 1 with npm trusted publishing, so no token is
+# stored here. The tag "release-1" keeps "latest" on the newest major version,
+# and "^1.1.1" still finds the fix.
+on:
+  push:
+    tags: ["v1.*"]
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag matches package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      # The lockfile of version 1 needs pnpm 7.
+      - run: npx --yes pnpm@7.33.7 install --frozen-lockfile --ignore-scripts
+      - run: npx jest
+      - name: Check that dist comes from the source
+        run: |
+          npx tsc -p . --outDir dist
+          git diff --exit-code -- dist
+      - run: npm publish --ignore-scripts --tag release-1
+      - name: Create the GitHub release
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --latest=false --notes "Security fix. \`mergeDeep\` and \`mergeDeepWith\` ignore the \`__proto__\` key, so data from outside can no longer change \`Object.prototype\`."
+        env:
+          GH_TOKEN: ${{ github.token }}

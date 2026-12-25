@@ -6,9 +6,13 @@
   "types": "./dist/index.d.ts",
   "files": ["dist"],
   "type": "commonjs",
-  "repository": "https://github.com/ryarturogi/ts-object-utils",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ryarturogi/ts-object-utils.git"
+  },
   "publishConfig": {
-    "@ryarturogi:registry": "https://npm.pkg.github.com"
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "test": "jest",
