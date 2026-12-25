@@ -8,18 +8,12 @@ node_modules/
 # Build files
 lib/
 demo/
-src/**/*.ts
 
 # Test files
-*.spec.*
-*.test.*
 *.e2e.*
-test/
 demo/
 
 #Config Files
-tsconfig.json
-jest.config.js
 
 # Coverage files
 coverage/

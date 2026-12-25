@@ -427,6 +427,8 @@ function mergeDeep(target, ...sources) {
     const source = sources.shift();
     if ((0, helpers_1.isObject)(target) && (0, helpers_1.isObject)(source)) {
         for (const key in source) {
+            if (key === '__proto__')
+                continue;
             if ((0, helpers_1.isObject)(source[key])) {
                 if (!target[key])
                     Object.assign(target, { [key]: {} });
@@ -448,6 +450,8 @@ function mergeDeepWith(merger, target, ...sources) {
     const source = sources.shift();
     if ((0, helpers_1.isObject)(target) && (0, helpers_1.isObject)(source)) {
         for (const key in source) {
+            if (key === '__proto__')
+                continue;
             if ((0, helpers_1.isObject)(source[key])) {
                 if (!target[key])
                     Object.assign(target, { [key]: {} });
@@ -469,6 +473,8 @@ function mergeWith(merger, target, ...sources) {
     const source = sources.shift();
     if ((0, helpers_1.isObject)(target) && (0, helpers_1.isObject)(source)) {
         for (const key in source) {
+            if (key === '__proto__')
+                continue;
             Object.assign(target, { [key]: merger(target[key], source[key]) });
         }
     }
