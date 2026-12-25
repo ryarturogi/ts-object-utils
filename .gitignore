@@ -1,40 +1,8 @@
-# Logs
-logs
-*.log
-
-# Dependency directories
 node_modules/
-
-# Build files
-lib/
-demo/
-src/**/*.ts
-
-# Test files
-*.spec.*
-*.test.*
-*.e2e.*
-test/
-demo/
-
-#Config Files
-tsconfig.json
-jest.config.js
-
-# Coverage files
+dist/
 coverage/
-
-# TypeScript cache
 *.tsbuildinfo
-
-# Editor swap and temporary files
-*.swp
-*.tmp
-
-# IDE files
-.vscode/
-.idea/
-
-# Miscellaneous
+*.tgz
+.env*
+.npmrc
 .DS_Store
-Thumbs.db
