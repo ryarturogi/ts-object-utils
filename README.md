@@ -1,526 +1,118 @@
-This library provides a set of functions for working with objects in TypeScript. The functions include:
-
-- `deepClone`: creates a deep copy of an object, including all nested objects
-- `getPathValue`: retrieves the value at a specific path in an object
-- `setPathValue`: sets the value at a specific path in an object
-- `removePath`: removes a specific path from an object
-- `renameProperties`: renames the properties of an object
-- `renameProperty`: renames a specific property of an object
-- `transformProperties`: transforms the properties of an object using a provided function
-- `transformProperty`: transforms a specific property of an object using a provided function
-- `extractProperties`: creates a new object with a subset of an object's properties
-- `extractProperty`: retrieves the value of a specific property in an object and removes it from the original object
-- `defaults`: fills in any missing properties in an object with provided default values
-- `cleanObject`: removes any properties with undefined or null values from an object
-- `transformKeys`: transforms the keys of an object using a provided function
-- `transformKey`: transforms a specific key of an object using a provided function
-- `groupBy`: groups an object's properties by the result of a provided function
-- `countBy`: counts an object's properties by the result of a provided function
-- `sumBy`: sums an object's properties by the result of a provided function
-- `averageBy`: calculates the average of an object's properties by the result of a provided function
-- `minBy`: finds the minimum value of an object's properties by the result of a provided function
-- `maxBy`: finds the maximum value of an object's properties by the result of a provided function
-- `pluck`: retrieves the values of a specific property from an object or array of objects
-- `pickBy`: selects properties from an object based on the result of a provided function
-- `omitBy`: removes properties from an object based on the result of a provided function
-- `mapKeys`: creates a new object with the keys transformed by a provided function
-- `mapValues`: creates a new object with the values transformed by a provided function
-- `keyBy`: creates an object grouped by the result of a provided function on the object's keys
-- `invert`: creates a new object with the keys and values of the original object inverted
-- `pickDefined`: removes properties with undefined values from the object
-- `pickFalsy`: removes properties with falsy values from the object
-- `pickTruthy`: removes properties with truthy values from the object
-- `mergeDeep`: merges the properties of multiple objects recursively
-- `mergeDeepWith`: merges the properties of multiple objects recursively with a provided function
-- `mergeWith`: merges the properties of multiple objects with a provided function
-- `difference`: returns the difference between two objects
-- `intersection`: returns the intersection between two objects
-- `isSubset`: check if an object is a subset of another object
-- `isEqual`: compares two objects and returns a boolean indicating whether they have the same properties and values
-- `isEmpty`: returns a boolean indicating whether an object has any properties
-- `count`: returns the number of properties in an object
-- `fromPairs`: creates an object from an array of key-value pairs
-- `toPairs`: converts an object to an array of key-value pairs
-- `sliceObject`: returns a new object with a subset of an object's properties, by providing the start and end index
-- `findKey`: returns the first key that satisfies a provided predicate function
-- `findValue`: returns the first value that satisfies a provided predicate function
-- `findEntry`: returns the first key-value pair that satisfies a provided predicate function
-- `some`: returns a boolean indicating whether at least one property in an object satisfies a provided predicate function
-- `every`: returns a boolean indicating whether all properties in an object satisfy a provided predicate function
-- `getNested`: retrieves a value from a nested object by providing a path of keys
-- `setNested`: sets a value in a nested object by providing a path of keys and the value
-- `getEnumValues`: returns an array of all enumerable property values of an object
-- `getEnumKeys`: returns an array of all enumerable property keys of an object
-- `getNonEnumValues`: returns an array of all non-enumerable property values of an object
-- `getNonEnumKeys`: returns an array of all non-enumerable property keys of an object
-- `getObjectPaths`: returns an array of all object paths in a nested object
-- `getObjectDifference`: returns a new object with the properties that differ between two objects
-- `removeObjectCircularReferences`: removes circular references from an object to prevent maximum call stack errors
-- `getObjectLeaves`: returns an array of all leaf nodes (i.e. nodes with no children) in a nested object
-- `getObjectBranch`: returns a new object that includes only the properties at a specific path in a nested object
-- `getObjectSize`: returns the number of properties in an object, including those in nested objects
-- `setObjectPrototype`: sets the prototype of an object and all nested objects to a provided prototype
-- `getObjectPrototype`: returns the prototype of an object and all nested objects
-- `getObjectKeys`: returns an array of all own and inherited property keys of an object
-- `getObjectValues`: returns an array of all own and inherited property values of an object
-- `getObjectEntries`: returns an array of all own and inherited key-value pairs of an object
-- `flattenObject`: converts a nested object into a single-level object, with keys representing the full path to the original value
-- `getObjectInherited`: returns an object containing all inherited properties and their values
-- `getObjectNonInherited`: returns an object containing all non-inherited properties and their values
-- `getObjectChanges`: returns an object containing all properties that have been added, removed, or modified between two objects
-- `getObjectMatching`: returns an object containing all properties that match a specific value in an object
-- `getObjectMismatches`: returns an object containing all properties that do not match a specific value in an object
-
-These functions can be useful for performing various operations on objects in a concise and readable way.
-
-#### `deepClone(obj: any)`
-
-Creates a deep copy of an object, including all nested objects.
+# ts-object-utilities
 
-```
-const original = { a: 1, b: { c: 2 } };
-const copy = deepClone(original);
-console.log(copy); // { a: 1, b: { c: 2 } }
-```
-
-#### `getPathValue(obj: any, path: string)`
-
-Retrieves the value at a specific path in an object.
-
-```
-const obj = { a: { b: { c: 2 } } };
-console.log(getPathValue(obj, 'a.b.c')); // 2
-```
-
-#### `setPathValue(obj: any, path: string, value: any)`
-
-Sets the value at a specific path in an object.
-
-```
-const obj = { a: { b: { c: 2 } } };
-setPathValue(obj, 'a.b.c', 3);
-console.log(obj); // { a: { b: { c: 3 } } }
-```
-
-#### `removePath(obj: any, path: string)`
-
-Removes a specific path from an object.
-
-```
-const obj = { a: { b: { c: 2 } } };
-removePath(obj, 'a.b.c');
-console.log(obj); // { a: { b: {} } }
-```
-
-#### `renameProperties(obj: any, renameMap: object)`
-
-Renames the properties of an object.
-
-```
-const obj = { a: 1, b: 2 };
-renameProperties(obj, { a: 'x', b: 'y' });
-console.log(obj); // { x: 1, y: 2 }
-```
-
-#### `renameProperty(obj: any, oldName: string, newName: string)`
-
-Renames a specific property of an object.
-
-```
-const obj = { a: 1, b: 2 };
-renameProperty(obj, 'a', 'x');
-console.log(obj); // { x: 1, b: 2 }
-```
-
-#### `transformProperties(obj: any, transformFn: (value: any, key: string, obj: any) => any)`
-
-Transforms the properties of an object using a provided function.
-
-```
-const obj = { a: 1, b: 2 };
-transformProperties(obj, (value) => value * 2);
-console.log(obj); // { a: 2, b: 4 }
-```
-
-#### `transformProperty(obj: any, key: string, transformFn: (value: any, key: string, obj: any) => any)`
-
-Transforms a specific property of an object using a provided function.
-
-```
-const obj = { a: 1, b: 2 };
-transformProperty(obj, 'a', (value) => value * 2);
-console.log(obj); // { a: 2, b: 2 }
-```
-
-#### `extractProperties(obj: any, keys: string[])`
-
-Creates a new object with a subset of an object's properties.
-
-```
-const obj = { a: 1, b: 2, c: 3 };
-const extracted = extractProperties(obj, ['a', 'c']);
-console.log(extracted); // { a: 1, c: 3 }
-```
-
-#### `extractProperty(obj: any, key: string)`
-
-Retrieves the value of a specific property in an object and removes it from the original object.
-
-```
-const obj = { a: 1, b: 2 };
-const value = extractProperty(obj, 'a');
-console.log(value); // 1
-console.log(obj); // { b: 2 }
-```
-
-### `defaults(obj: any, defaults: object)`
-
-Fills in any missing properties in an object with provided default values.
-
-```
-const obj = { a: 1 };
-defaults(obj, { b: 2, c: 3 });
-console.log(obj); // { a: 1, b: 2, c: 3 }
-```
-
-### `cleanObject(obj: any)`
-
-Removes any properties with undefined or null values from an object.
-
-```
-const obj = { a: 1, b: undefined, c: null, d: 'hello' };
-cleanObject(obj);
-console.log(obj); // { a: 1, d: 'hello' }
-```
-
-### `transformKeys(obj: any, transformFn: (key: string) => any)`
-
-Transforms the keys of an object using a provided function.
-
-```
-const obj = { a: 1, b: 2 };
-transformKeys(obj, (key) => key.toUpperCase());
-console.log(obj); // { A: 1, B: 2 }
-```
-
-### `transformKey(obj: any, key: string, transformFn: (key: string) => any)`
-
-Transforms a specific key of an object using a provided function.
-
-```
-const obj = { a: 1, b: 2 };
-transformKey(obj, 'a', (key) => key.toUpperCase());
-console.log(obj); // { A: 1, b: 2 }
-```
-
-### `groupBy(obj: any, groupFn: (value: any, key: string, obj: any) => any)`
-
-Groups an object's properties by the result of a provided function.
-
-```
-const obj = { a: 1, b: 2, c: 3 };
-const grouped = groupBy(obj, (value) => value % 2 === 0);
-console.log(grouped); // { true: [2], false: [1, 3] }
-```
-
-### `countBy(obj: any, countFn: (value: any, key: string, obj: any) => any)`
-
-Counts an object's properties by the result of a provided function.
-
-```
-const obj = { a: 1, b: 2, c: 3 };
-const counted = countBy(obj, (value) => value % 2 === 0);
-console.log(counted); // { true: 1, false: 2
-}
-```
-
-### `sumBy(obj: any, sumFn: (value: any, key: string, obj: any) => any)`
-
-Sums an object's properties by the result of a provided function.
-
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(sumBy(obj, (value) => value)); // 6
-```
-
-### `averageBy(obj: any, averageFn: (value: any, key: string, obj: any) => any)`
-
-Calculates the average of an object's properties by the result of a provided function.
-
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(averageBy(obj, (value) => value)); // 2
-```
-
-### `minBy(obj: any, minFn: (value: any, key: string, obj: any) => any)`
-
-Finds the minimum value of an object's properties by the result of a provided function.
-
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(minBy(obj, (value) => value)); // 1
-```
-
-### `maxBy(obj: any, maxFn: (value: any, key: string, obj: any) => any)`
-
-Finds the maximum value of an object's properties by the result of a provided function.
+Object utilities for TypeScript. Your editor completes the paths, nothing you pass in is changed, and merging data from a request is safe.
 
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(maxBy(obj, (value) => value)); // 3
-```
-
-### `pluck(obj: any | any[], key: string)`
-
-Retrieves the values of a specific property from an object or array of objects.
-
-```
-const obj = { a: { x: 1 }, b: { x: 2 }, c: { x: 3 } };
-console.log(pluck(obj, 'x')); // [1, 2, 3]
-```
-
-### `pickBy(obj: any, pickFn: (value: any, key: string, obj: any) => any)`
-
-Selects properties from an object based on the result of a provided function.
-
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(pickBy(obj, (value) => value > 1)); // { b: 2, c: 3 }
-```
-
-### `omitBy(obj: any, omitFn: (value: any, key: string, obj: any) => any)`
-
-Removes properties from an object based on the result of a provided function.
-
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(omitBy(obj, (value) => value > 1)); // { a: 1 }
-```
-
-### `mapKeys(obj: any, mapFn: (key: string) => any)`
-
-Creates a new object with the keys transformed by a provided function.
-
-```
-const obj = { a: 1, b: 2 };
-console.log(mapKeys(obj, (key) => key.toUpperCase())); // { A: 1, B: 2 }
-```
-
-### `mapValues(obj: any, mapFn: (value: any, key: string, obj: any) => any)`
-
-Creates a new object with the values transformed by a provided function.
-
-```
-const obj = { a: 1, b: 2 };
-console.log(mapValues(obj, (value) => value * 2)); // { a: 2, b: 4 }
-```
-
-### `keyBy(obj: any | any[], keyFn: (value: any, key: string, obj: any) => any)`
-
-Creates an object grouped by the result of a provided function on the object's keys.
-
-```
-const arr = [{ id: 1, name: 'Alice' }, { id: 2, name: 'Bob' }, { id: 3, name: 'Charlie' }];
-console.log(keyBy(arr, 'id')); // { 1: { id: 1, name: 'Alice' }, 2: { id: 2, name: 'Bob' }, 3: { id: 3, name: 'Charlie' } }
-```
-
-### `invert(obj: any)`
-
-Creates a new object with the keys and values of the original object inverted.
-
-```
-const obj = { a: 1, b: 2 };
-console.log(invert(obj)); // { 1: 'a', 2: 'b' }
-```
-
-### `pickDefined(obj: any)`
-
-Removes properties with undefined values from the object.
-
-```
-const obj = { a: 1, b: undefined, c: 3 };
-pickDefined(obj);
-console.log(obj); // { a: 1, c: 3 }
-```
-
-### `pickFalsy(obj: any)`
-
-Removes properties with falsy values from the object.
-
-```
-const obj = { a: 0, b: false, c: 3 };
-pickFalsy(obj);
-console.log(obj); // { c: 3 }
-```
+[![npm](https://img.shields.io/npm/v/ts-object-utilities)](https://www.npmjs.com/package/ts-object-utilities) [![CI](https://github.com/ryarturogi/ts-object-utils/actions/workflows/ci.yml/badge.svg)](https://github.com/ryarturogi/ts-object-utils/actions/workflows/ci.yml)
 
-### `pickTruthy(obj: any)`
-
-Removes properties with truthy values from the object.
-
-```
-const obj = { a: 0, b: true, c: 3 };
-pickTruthy(obj);
-console.log(obj); // { b: true }
-```
-
-### `mergeDeep(obj1: any, obj2: any, ...objs: any[])`
-
-Merges the properties of multiple objects recursively.
-
-```
-const obj1 = { a: { b: 1 } };
-const obj2 = { a: { c: 2 } };
-console.log(mergeDeep(obj1, obj2)); // { a: { b: 1, c: 2 } }
-```
-
-### `mergeDeepWith(obj1: any, obj2: any, mergeFn: (objValue: any, srcValue: any, key: string, obj: any, src: any) => any, ...objs: any[])`
-
-Merges the properties of multiple objects recursively with a provided function.
-
+```sh
+npm install ts-object-utilities
 ```
-const obj1 = { a: 1, b: 2 };
-const obj2 = { a: 3, b : 4 };
-const mergeFn = (objVal, srcVal) => objVal + srcVal;
-console.log(mergeDeepWith(obj1, obj2, mergeFn)); // { a: 4, b: 6 }
-```
-
-#### `mergeWith(obj1: any, obj2: any, mergeFn: (objValue: any, srcValue: any, key: string, obj: any, src: any) => any, ...objs: any[])`
-
-Merges the properties of multiple objects with a provided function.
-
-```
-const obj1 = { a: 1, b: 2 };
-const obj2 = { a: 3, b: 4 };
-const mergeFn = (objVal, srcVal) => objVal + srcVal;
-console.log(mergeWith(obj1, obj2, mergeFn)); // { a: 4, b: 6 }
-```
 
-#### `difference(obj1: any, obj2: any)`
+```ts
+import { diff, getPathValue, mergeDeep, setPathValue } from 'ts-object-utilities'
 
-Returns the difference between two objects.
+const order = { id: 7, customer: { name: 'Ana' }, lines: [{ sku: 'A1', qty: 2 }] }
 
-```
-const obj1 = { a: 1, b: 2, c: 3 };
-const obj2 = { b: 2, c: 4, d: 5 };
-console.log(difference(obj1, obj2)); // { a: 1 }
-```
-
-#### `intersection(obj1: any, obj2: any)`
-
-Returns the intersection between two objects.
-
-```
-const obj1 = { a: 1, b: 2, c: 3 };
-const obj2 = { b: 2, c: 4, d: 5 };
-console.log(intersection(obj1, obj2)); // { b: 2 }
-```
+getPathValue(order, 'lines.0.qty') // => 2
 
-#### `isSubset(obj: any, subset: any)`
+const next = setPathValue(order, 'customer.name', 'Luis')
+order.customer.name // => 'Ana'
 
-Check if an object is a subset of another object.
+diff(order, next) // => [{ type: 'changed', path: ['customer', 'name'], before: 'Ana', after: 'Luis' }]
 
+mergeDeep({ server: { port: 80, host: 'a' } }, { server: { port: 443 } }) // => { server: { port: 443, host: 'a' } }
 ```
-const obj = { a: 1, b: 2, c: 3 };
-const subset = { b: 2, c: 3 };
-console.log(isSubset(obj, subset)); // true
-```
 
-#### `isEqual(obj1: any, obj2: any)`
+- **Typed paths.** `getPathValue(order, 'lines.0.qty')` is a `number | undefined`, and the editor suggests every path as you type.
+- **No mutation.** Every function returns a new object. `setPathValue` copies only what is on the path.
+- **Safe with untrusted data.** No function can write to `Object.prototype`.
+- **No dependencies.** Import one function and your bundler drops the rest.
 
-Compares two objects and returns a boolean indicating whether they have the same properties and values.
+It needs Node 22.12 or later, or any current browser. It is an ES module, and `require()` works too on those versions of Node.
 
-```
-const obj1 = { a: 1, b: 2 };
-const obj2 = { b: 2, a: 1 };
-console.log(isEqual(obj1, obj2)); // true
-```
+## Functions
 
-#### `isEmpty(obj: any)`
+### Paths
 
-Returns a boolean indicating whether an object has any properties.
+| Function                            | What it does                                                   |
+| ----------------------------------- | -------------------------------------------------------------- |
+| `getPathValue(obj, path)`           | Reads the value at a path. `undefined` when a step is missing. |
+| `hasPath(obj, path)`                | Whether the path exists, even if its value is `undefined`.     |
+| `setPathValue(obj, path, value)`    | Returns a copy with that value. Creates the missing steps.     |
+| `removePath(obj, path)`             | Returns a copy without that property or array item.            |
+| `flattenObject(obj, separator?)`    | Turns nested data into one level, with paths as keys.          |
+| `unflattenObject(flat, separator?)` | Undoes `flattenObject`.                                        |
+| `getObjectPaths(obj, separator?)`   | Lists every path that leads to a value.                        |
 
-```
-const obj = {};
-console.log(isEmpty(obj)); // true
-```
+A path is a string with dots, or a list when a key contains a dot:
 
-#### `count(obj: any)`
+```ts
+import { flattenObject, getPathValue } from 'ts-object-utilities'
 
-Returns the number of properties in an object.
+getPathValue({ 'example.com': { visits: 3 } }, ['example.com', 'visits']) // => 3
 
+flattenObject({ user: { name: 'Ana', tags: ['a', 'b'] } }) // => { 'user.name': 'Ana', 'user.tags.0': 'a', 'user.tags.1': 'b' }
 ```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(count(obj)); // 3
-```
 
-#### `fromPairs(pairs: [string, any][])`
+### Clone, compare and merge
 
-Creates an object from an array of key-value pairs.
+| Function                                     | What it does                                                          |
+| -------------------------------------------- | --------------------------------------------------------------------- |
+| `deepClone(value)`                           | Copies data at every level, circular references included.             |
+| `isEqual(a, b)`                              | Compares at every level, including dates, maps, sets and binary data. |
+| `isSubset(value, subset)`                    | Whether `value` has everything in `subset`.                           |
+| `diff(before, after)`                        | Lists what was added, removed and changed, with its path.             |
+| `mergeDeep(target, ...sources)`              | Merges plain objects at every level. Arrays are replaced.             |
+| `mergeDeepWith(resolve, target, ...sources)` | The same, and you decide each conflict.                               |
+| `defaults(obj, values)`                      | Fills in what is missing or `undefined`.                              |
 
-```
-const pairs = [['a', 1], ['b', 2], ['c', 3]];
-console.log(fromPairs(pairs)); // { a: 1, b: 2, c: 3 }
-```
+`deepClone` copies plain objects, arrays, maps, sets, dates, regular expressions and binary data. It shares functions and class instances, because a copy of their properties would not work like the original.
 
-### `toPairs(obj: any)`
+```ts
+import { mergeDeepWith } from 'ts-object-utilities'
 
-Converts an object to an array of key-value pairs.
+const join = (a: unknown, b: unknown) => (Array.isArray(a) && Array.isArray(b) ? [...a, ...b] : b)
 
+mergeDeepWith(join, { tags: ['a'] }, { tags: ['b'] }) // => { tags: ['a', 'b'] }
 ```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(toPairs(obj)); // [['a', 1], ['b', 2], ['c', 3]]
-```
 
-### `sliceObject(obj: any, start: number, end: number)`
+### Select and transform
 
-Returns a new object with a subset of an object's properties, by providing the start and end index.
-
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(sliceObject(obj, 0, 2)); // { a: 1, b: 2 }
-```
+| Function                                  | What it does                                               |
+| ----------------------------------------- | ---------------------------------------------------------- |
+| `pick(obj, keys)` / `omit(obj, keys)`     | Keeps or drops properties by name.                         |
+| `pickBy(obj, test)` / `omitBy(obj, test)` | Keeps or drops properties by a test.                       |
+| `cleanObject(obj)`                        | Drops `null` and `undefined`. Keeps `0`, `''` and `false`. |
+| `mapValues(obj, fn)` / `mapKeys(obj, fn)` | Replaces every value or every key.                         |
+| `renameProperties(obj, names)`            | Renames properties and keeps their order.                  |
+| `invert(obj)`                             | Swaps keys and values.                                     |
+| `findKey`, `findValue`, `findEntry`       | The first property that passes a test.                     |
+| `some`, `every`                           | Whether one or all properties pass a test.                 |
 
-### `findKey(obj: any, predicateFn: (value: any, key: string, obj: any) => boolean)`
+### Collect
 
-Returns the first key that satisfies a provided predicate function.
+`groupBy`, `countBy`, `keyBy`, `sumBy`, `averageBy`, `minBy` and `maxBy` take an object and a function that reads each value:
 
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(findKey(obj, (value) => value > 1)); // 'b'
-```
+```ts
+import { countBy, sumBy } from 'ts-object-utilities'
 
-### `findValue(obj: any, predicateFn: (value: any, key: string, obj: any) => boolean)`
+const stock = { apples: 3, pears: 0, plums: 5 }
 
-Returns the first value that satisfies a provided predicate function.
+sumBy(stock, (units) => units) // => 8
 
+countBy(stock, (units) => (units > 0 ? 'available' : 'sold out')) // => { available: 2, 'sold out': 1 }
 ```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(findValue(obj, (value) => value > 1)); // 2
-```
-
-### `findEntry(obj: any, predicateFn: (value: any, key: string, obj: any) => boolean)`
-
-Returns the first key-value pair that satisfies a provided predicate function.
 
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(findEntry(obj, (value) => value > 1)); // ['b', 2]
-```
+`isEmpty(obj)` and `isPlainObject(value)` are there too.
 
-### `some(obj: any, predicateFn: (value: any, key: string, obj: any) => boolean)`
+## Coming from version 1
 
-Returns a boolean indicating whether at least one property in an object satisfies a provided predicate function.
+Version 2 fixes a security hole in `mergeDeep` and no longer changes the objects you pass in. [MIGRATION.md](MIGRATION.md) lists every change with its replacement.
 
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(some(obj, (value) => value > 2)); // true
-```
+## Contributing
 
-### `every(obj: any, predicateFn: (value: any, key: string, obj: any) => boolean)`
+`pnpm install`, then `pnpm check` runs what CI runs: lint, types, tests at 100% coverage and a check of the package. The examples on this page are tests as well.
 
-Returns a boolean indicating whether all properties in an object satisfies a provided predicate function.
+## License
 
-```
-const obj = { a: 1, b: 2, c: 3 };
-console.log(every(obj, (value) => value > 0)); // true
-```
+[MIT](LICENSE)
