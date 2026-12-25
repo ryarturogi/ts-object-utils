@@ -6,6 +6,10 @@ updates:
     cooldown: { default-days: 7 }
     groups:
       tools: { patterns: ["*"] }
+    # The types follow the version of Node in use, so a new major waits for Node.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
